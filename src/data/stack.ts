@@ -25,7 +25,7 @@ export const stackNoSap = [
   'React 19',
   'Zustand',
   'Vite',
-  'Astro 5',
+  'Astro 7',
   'TypeScript',
   'Tailwind CSS',
   'MongoDB',
@@ -35,4 +35,4 @@ export const stackNoSap = [
 ];
 
 export const stackNota =
-  'Lo que no está en la lista, no lo afirmo: todavía no tengo app Fiori/UI5 propia ni he trabajado con iDoc, RFC o ABAP clásico en proyecto. Cada tecnología SAP de arriba tiene un proyecto publicado detrás.';
+  'Cada tecnología SAP de esta lista tiene un proyecto publicado detrás. El siguiente es una app Fiori Elements sobre P1.';
