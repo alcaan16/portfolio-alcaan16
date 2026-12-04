@@ -16,7 +16,7 @@ caducidad) y la trayectoria de ocho años en industria cárnica que hay detrás.
  
 ## Stack
  
-- [Astro 5](https://astro.build/) con `output: static`: HTML generado en build, sin framework de JS en runtime
+- [Astro 7](https://astro.build/) con `output: static`: HTML generado en build, sin framework de JS en runtime
 - TypeScript
 - CSS propio con variables de diseño, sin framework de utilidades
 - `@astrojs/sitemap`: sitemap.xml generado en build
@@ -46,7 +46,7 @@ pnpm preview   # sirve el build de producción en local
 pnpm check     # comprobación de tipos de Astro
 ```
  
-Requiere Node ≥ 18.
+Requiere Node ≥ 22.13 (lo fija `engines` en `package.json`).
 
 ## Imagen social
 

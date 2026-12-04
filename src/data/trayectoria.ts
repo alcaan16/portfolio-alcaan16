@@ -43,7 +43,7 @@ export const hitos: Hito[] = [
     periodo: 'Ahora',
     titulo: 'Portfolio publicado · búsqueda activa',
     parrafos: [
-      'Tres proyectos SAP publicados sobre el mismo hilo funcional: recepción → lote → FEFO → alerta de caducidad. Busco mi primera posición en desarrollo SAP, por cuenta ajena. Con base en Córdoba, cerca de Sevilla y Málaga: remoto, híbrido o presencial, y viajes a cliente cuando haga falta.',
+      'Tres proyectos SAP publicados sobre el mismo hilo funcional: recepción → lote → FEFO → alerta de caducidad. Disponible ya para mi primer proyecto SAP, por cuenta ajena. Con base en Córdoba, cerca de Sevilla y Málaga: remoto, híbrido o presencial, y viajes a cliente cuando haga falta.',
     ],
   },
 ];
