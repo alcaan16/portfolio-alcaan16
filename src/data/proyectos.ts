@@ -145,7 +145,7 @@ export const p2 = {
   arquitectura: `db/schema.cds                → modelo de datos (8 entidades)
 srv/logistica-service.cds    → servicio: proyecciones + 2 operaciones custom
 srv/logistica-service.js     → lógica de negocio: handlers y consumo FEFO
-srv/logistica-service-ui.cds → anotaciones Fiori (Productos, Pedidos)`,
+srv/annotations.cds         → anotaciones Fiori (Productos, Pedidos)`,
   arquitecturaNota:
     'Dos bloques en el modelo: catálogo y pedidos (apoyo técnico de CAP) y trazabilidad de lote (LotesProveedor, LotesInternos, ConsumosLote), el caso real.',
   demuestra: [

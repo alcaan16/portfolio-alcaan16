@@ -25,3 +25,7 @@ Perfil_*.md
 
 # configuración local de Claude Code
 .claude/
+
+# carpeta de skills de agentes de IA (uso local)
+.agents/
+skills-lock.json
