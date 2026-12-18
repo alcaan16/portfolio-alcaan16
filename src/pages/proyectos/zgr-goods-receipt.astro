@@ -1,0 +1,74 @@
+---
+import ProyectoLayout from '../../layouts/ProyectoLayout.astro';
+import Ticket from '../../components/Ticket.astro';
+import CapturasGrid from '../../components/ui/CapturasGrid.astro';
+import { p1 } from '../../data/proyectos';
+---
+
+<ProyectoLayout
+  clave="p1"
+  title="zgr-goods-receipt · RAP / ABAP Cloud · Ángel Alférez Castro"
+  description="Recepción de mercancía con lote y doble unidad de medida en RAP sobre SAP BTP: 32 tests de ABAP Unit, ATC limpio y validaciones de planta."
+  eyebrow="P1 · RAP / ABAP Cloud"
+  subtitulo={p1.tagline}
+  repoUrl={p1.repoUrl}
+  meta={[`Publicado ${p1.publicado}`, p1.lenguajes, `Licencia ${p1.licencia}`]}
+  kpis={p1.metricas}
+>
+  <section class="pp-section">
+    <h2 class="pp-section-title">Qué resuelve</h2>
+    <p class="pp-text">{p1.queResuelve}</p>
+  </section>
+
+  <section class="pp-section">
+    <h2 class="pp-section-title">Arquitectura RAP de tres niveles</h2>
+    <pre class="code-box">{p1.arquitectura}</pre>
+    <p class="pp-text" style="margin-top:12px">{p1.arquitecturaNota}</p>
+  </section>
+
+  <section class="pp-section">
+    <h2 class="pp-section-title">Validaciones que salen de la planta</h2>
+    <div class="pp-split">
+      <div>
+        {
+          p1.validacionesDiferenciales.map((v) => (
+            <p class="pp-text">
+              <strong>{v.titulo}.</strong> {v.texto}
+            </p>
+          ))
+        }
+        <p class="pp-text"><strong>Decisión de diseño.</strong> {p1.decisionDiseno}</p>
+      </div>
+      <Ticket />
+    </div>
+  </section>
+
+  <section class="pp-section">
+    <h2 class="pp-section-title">Determinations, validations y acciones</h2>
+    <div class="spec-grid-3">
+      <div class="spec-card">
+        <h3><span>Determinations</span><span>7</span></h3><p>{p1.determinations}</p>
+      </div>
+      <div class="spec-card">
+        <h3><span>Validations</span><span>7</span></h3><p>{p1.validations}</p>
+      </div>
+      <div class="spec-card"><h3><span>Acciones</span><span>4</span></h3><p>{p1.acciones}</p></div>
+    </div>
+  </section>
+
+  <section class="pp-section">
+    <h2 class="pp-section-title">Calidad</h2>
+    <p class="pp-text">{p1.calidad}</p>
+  </section>
+
+  <section class="pp-section">
+    <h2 class="pp-section-title">Capturas</h2>
+    <CapturasGrid capturas={p1.capturas} />
+  </section>
+
+  <section class="pp-section">
+    <h2 class="pp-section-title">Qué no está implementado</h2>
+    <ul class="pp-list">{p1.limites.map((l) => <li>{l}</li>)}</ul>
+    <p class="info-callout" style="margin-top:14px">{p1.limitesNota}</p>
+  </section>
+</ProyectoLayout>

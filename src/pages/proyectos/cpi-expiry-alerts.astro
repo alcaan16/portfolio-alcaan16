@@ -1,0 +1,312 @@
+---
+import ProyectoLayout from '../../layouts/ProyectoLayout.astro';
+import Captura from '../../components/ui/Captura.astro';
+import { p3 } from '../../data/proyectos';
+
+const [capturaFallo, capturaCompleted] = p3.capturasDestacadas;
+const [capturaOk, capturaReceptor] = p3.capturasSecundarias;
+---
+
+<ProyectoLayout
+  clave="p3"
+  title="cpi-expiry-alerts · SAP Integration Suite · Ángel Alférez Castro"
+  description="iFlow en SAP Integration Suite que lleva los lotes de la recepción a un receptor de alertas de caducidad, con Exception Subprocess probada con un fallo real."
+  eyebrow="P3 · SAP Integration Suite"
+  subtitulo={p3.tagline}
+  repoUrl={p3.repoUrl}
+  meta={[`Publicado ${p3.publicado}`, p3.stackLinea]}
+  kpis={[
+    { valor: '3', label: 'scripts Groovy' },
+    { valor: '1', label: 'Exception Subprocess' },
+    { valor: 'OData V4', label: 'ZAPI_GR_RECEIPT_O4' },
+    { valor: 'HTTPS', label: 'entrega en vivo' },
+  ]}
+>
+  <section class="pp-section">
+    <h2 class="pp-section-title">Qué resuelve</h2>
+    <p class="pp-text">{p3.queResuelve}</p>
+    <p class="pp-text"><strong>Por qué este caso.</strong> {p3.porQueEsteCaso}</p>
+  </section>
+
+  <section class="pp-section" id="iflow" data-iflow="ok">
+    <h2 class="pp-section-title">El iFlow, con y sin fallo</h2>
+    <div class="iflow-toolbar">
+      <div class="seg-toggle" role="group" aria-label="Escenario del iFlow">
+        <button class="seg-btn" type="button" data-modo="ok" aria-pressed="true"
+          >Ejecución normal</button
+        >
+        <button class="seg-btn err" type="button" data-modo="fallo" aria-pressed="false"
+          >Receptor caído</button
+        >
+      </div>
+      <span class="cert-badge live solo-ok">Estado final: Completed</span>
+      <span class="cert-badge aviso solo-fallo">Estado final: Completed (fallo capturado)</span>
+    </div>
+
+    <div class="diagram-panel">
+      <svg
+        viewBox="0 0 800 194"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        role="img"
+        aria-label="Pasos del iFlow: Start Timer, Content Modifier, dos scripts Groovy, Request Reply HTTPS al receptor, y Exception Subprocess"
+      >
+        <line x1="94" y1="44" x2="118" y2="44" stroke="#a78bfa" stroke-width="1.8"></line>
+        <line x1="238" y1="44" x2="262" y2="44" stroke="#a78bfa" stroke-width="1.8"></line>
+        <line x1="386" y1="44" x2="410" y2="44" stroke="#a78bfa" stroke-width="1.8"></line>
+        <line x1="534" y1="44" x2="558" y2="44" stroke="#a78bfa" stroke-width="1.8"></line>
+        <line x1="682" y1="44" x2="704" y2="44" stroke="#10b981" stroke-width="1.8" class="solo-ok"
+        ></line>
+        <line
+          x1="620"
+          y1="68"
+          x2="620"
+          y2="118"
+          stroke="rgba(255,255,255,0.16)"
+          stroke-width="1.8"
+          stroke-dasharray="5 4"
+          class="exc-rama"></line>
+
+        <rect
+          x="8"
+          y="20"
+          width="86"
+          height="48"
+          rx="8"
+          fill="#17171f"
+          stroke="rgba(255,255,255,0.14)"></rect>
+        <text
+          x="51"
+          y="48"
+          text-anchor="middle"
+          font-family="JetBrains Mono, monospace"
+          font-size="10.5"
+          fill="#f4f4f6">Start Timer</text
+        >
+
+        <rect
+          x="118"
+          y="20"
+          width="120"
+          height="48"
+          rx="8"
+          fill="#17171f"
+          stroke="rgba(255,255,255,0.14)"></rect>
+        <text
+          x="178"
+          y="41"
+          text-anchor="middle"
+          font-family="JetBrains Mono, monospace"
+          font-size="10"
+          fill="#f4f4f6">Content Modifier</text
+        >
+        <text
+          x="178"
+          y="56"
+          text-anchor="middle"
+          font-family="Inter, sans-serif"
+          font-size="9.5"
+          fill="#a1a1aa">payload de muestra</text
+        >
+
+        <rect
+          x="262"
+          y="20"
+          width="124"
+          height="48"
+          rx="8"
+          fill="#17171f"
+          stroke="rgba(139,92,246,0.34)"></rect>
+        <text
+          x="324"
+          y="41"
+          text-anchor="middle"
+          font-family="JetBrains Mono, monospace"
+          font-size="10"
+          fill="#a78bfa">Groovy 01</text
+        >
+        <text
+          x="324"
+          y="56"
+          text-anchor="middle"
+          font-family="Inter, sans-serif"
+          font-size="9.5"
+          fill="#a1a1aa">filtrar borradores</text
+        >
+
+        <rect
+          x="410"
+          y="20"
+          width="124"
+          height="48"
+          rx="8"
+          fill="#17171f"
+          stroke="rgba(139,92,246,0.34)"></rect>
+        <text
+          x="472"
+          y="41"
+          text-anchor="middle"
+          font-family="JetBrains Mono, monospace"
+          font-size="10"
+          fill="#a78bfa">Groovy 02</text
+        >
+        <text
+          x="472"
+          y="56"
+          text-anchor="middle"
+          font-family="Inter, sans-serif"
+          font-size="9.5"
+          fill="#a1a1aa">mapear receptor</text
+        >
+
+        <rect
+          x="558"
+          y="20"
+          width="124"
+          height="48"
+          rx="8"
+          fill="#17171f"
+          stroke="rgba(255,255,255,0.18)"
+          class="http-rect"></rect>
+        <text
+          x="620"
+          y="41"
+          text-anchor="middle"
+          font-family="JetBrains Mono, monospace"
+          font-size="10"
+          fill="#f4f4f6">Request Reply</text
+        >
+        <text
+          x="620"
+          y="56"
+          text-anchor="middle"
+          font-family="Inter, sans-serif"
+          font-size="9.5"
+          fill="#a1a1aa">HTTPS</text
+        >
+
+        <rect
+          x="704"
+          y="20"
+          width="88"
+          height="48"
+          rx="8"
+          fill="rgba(16,185,129,0.1)"
+          stroke="rgba(16,185,129,0.3)"></rect>
+        <text
+          x="748"
+          y="41"
+          text-anchor="middle"
+          font-family="JetBrains Mono, monospace"
+          font-size="10"
+          fill="#6ee7b7">Node /</text
+        >
+        <text
+          x="748"
+          y="56"
+          text-anchor="middle"
+          font-family="JetBrains Mono, monospace"
+          font-size="10"
+          fill="#6ee7b7">Express</text
+        >
+
+        <rect
+          x="410"
+          y="118"
+          width="272"
+          height="60"
+          rx="9"
+          fill="rgba(255,255,255,0.02)"
+          stroke="rgba(255,255,255,0.15)"
+          stroke-dasharray="5 3"
+          class="exc-rect"></rect>
+        <text
+          x="546"
+          y="143"
+          text-anchor="middle"
+          font-family="JetBrains Mono, monospace"
+          font-size="11"
+          font-weight="700"
+          fill="#a1a1aa"
+          class="exc-titulo">Exception Subprocess</text
+        >
+        <text
+          x="546"
+          y="160"
+          text-anchor="middle"
+          font-family="Inter, sans-serif"
+          font-size="10"
+          fill="#8b8b95">Groovy 03: capturar fallo</text
+        >
+      </svg>
+    </div>
+
+    <p class="pp-text solo-ok">
+      El receptor está levantado: la llamada HTTPS llega y el receptor clasifica los 3 lotes de la
+      muestra como caducado, próximo a caducar u ok.
+    </p>
+    <p class="pp-text solo-fallo">
+      Receptor detenido a propósito: la llamada HTTPS falla, la ejecución salta a la Exception
+      Subprocess y el mensaje termina como Completed, no como Failed.
+    </p>
+
+    <div class="capturas-grid">
+      <div class="captura--ancha solo-ok"><Captura captura={capturaOk} /></div>
+      <div class="captura--ancha solo-ok"><Captura captura={capturaReceptor} /></div>
+      <div class="captura--ancha solo-fallo"><Captura captura={capturaFallo} /></div>
+      <div class="captura--ancha solo-fallo"><Captura captura={capturaCompleted} /></div>
+    </div>
+  </section>
+
+  <section class="pp-section">
+    <h2 class="pp-section-title">El atajo de P1 a P3</h2>
+    <p class="pp-text">{p3.atajo}</p>
+  </section>
+
+  <section class="pp-section">
+    <h2 class="pp-section-title">Los tres scripts Groovy</h2>
+    <div class="spec-grid-3">
+      {
+        p3.scripts.map((s) => {
+          const [nombre, ...resto] = s.split(': ');
+          return (
+            <div class="spec-card">
+              <h3>
+                <span>{nombre}</span>
+              </h3>
+              <p>{resto.join(': ')}</p>
+            </div>
+          );
+        })
+      }
+    </div>
+  </section>
+
+  <section class="pp-section">
+    <h2 class="pp-section-title">Qué demuestra</h2>
+    <ul class="pp-list">{p3.demuestra.map((d) => <li>{d}</li>)}</ul>
+  </section>
+
+  <section class="pp-section">
+    <h2 class="pp-section-title">Decisiones de diseño</h2>
+    {
+      p3.decisiones.map((d) => (
+        <div class="info-callout">
+          <strong style="color:var(--text)">{d.titulo}.</strong> {d.texto}
+        </div>
+      ))
+    }
+  </section>
+</ProyectoLayout>
+
+<script>
+  const seccion = document.getElementById('iflow');
+  seccion?.querySelectorAll<HTMLButtonElement>('[data-modo]').forEach((boton) => {
+    boton.addEventListener('click', () => {
+      seccion.dataset.iflow = boton.dataset.modo;
+      seccion
+        .querySelectorAll('[data-modo]')
+        .forEach((b) => b.setAttribute('aria-pressed', String(b === boton)));
+    });
+  });
+</script>

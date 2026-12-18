@@ -1,0 +1,161 @@
+---
+import ProyectoLayout from '../../layouts/ProyectoLayout.astro';
+import { p2 } from '../../data/proyectos';
+
+// Lotes del ejemplo del README, en orden FEFO
+const lotes = p2.ejemploFefo.filas.map((f) => ({
+  id: f.lote,
+  caducidad: f.caducidad,
+  stock: Number(f.antes),
+}));
+const total = lotes.reduce((s, l) => s + l.stock, 0);
+const presets = [60, 100, 160, total + 15];
+---
+
+<ProyectoLayout
+  clave="p2"
+  title="cap-lot-traceability · SAP CAP · Ángel Alférez Castro"
+  description="Trazabilidad de lote con consumo FEFO en SAP CAP y Node.js: del lote de proveedor al producto terminado, sin escrituras a medias."
+  eyebrow="P2 · SAP CAP / Node.js"
+  subtitulo={p2.tagline}
+  repoUrl={p2.repoUrl}
+  meta={[`Publicado ${p2.publicado}`, p2.stackLinea]}
+  kpis={[
+    { valor: '8', label: 'entidades CDS' },
+    { valor: '2', label: 'operaciones propias' },
+    { valor: 'FEFO', label: 'consumo atómico' },
+    { valor: 'curl', label: 'verificado en local' },
+  ]}
+>
+  <section class="pp-section">
+    <h2 class="pp-section-title">Qué resuelve</h2>
+    <p class="pp-text">{p2.queResuelve}</p>
+  </section>
+
+  <section class="pp-section">
+    <h2 class="pp-section-title">Capas del proyecto</h2>
+    <pre class="code-box">{p2.arquitectura}</pre>
+    <p class="pp-text" style="margin-top:12px">{p2.arquitecturaNota}</p>
+  </section>
+
+  <section class="pp-section">
+    <h2 class="pp-section-title">Pruébalo: consumo FEFO</h2>
+    <p class="pp-text">
+      {p2.ejemploFefo.intro.replace(/:$/, '.')} Mueve la cantidad y mira qué lotes se gastan.
+    </p>
+    <div class="fefo-panel" data-total={total} data-lotes={JSON.stringify(lotes)}>
+      <div class="fefo-controls">
+        <div>
+          <div class="mono" style="font-size:0.7rem;color:var(--accent-soft);font-weight:600">
+            STOCK DISPONIBLE: {total} UNIDADES
+          </div>
+          <label class="fefo-label" for="fefoRange">Cantidad a producir</label>
+        </div>
+        <div class="preset-group">
+          {
+            presets.map((n) => (
+              <button
+                class="preset-btn"
+                type="button"
+                data-fefo={n}
+                aria-pressed={n === 100 ? 'true' : 'false'}
+              >
+                {n === 100 ? '100 (caso del README)' : n > total ? `${n} (sin stock)` : n}
+              </button>
+            ))
+          }
+        </div>
+      </div>
+      <div class="slider-row">
+        <input id="fefoRange" type="range" min="10" max={total + 45} value="100" />
+        <output id="fefoOut" for="fefoRange">100 uds</output>
+      </div>
+      <div class="tabla-scroll">
+        <table class="fefo-table">
+          <thead>
+            <tr>
+              <th>Lote</th><th>Caducidad</th><th class="num">Disponible</th><th class="num"
+                >Consume</th
+              ><th class="num">Queda</th><th>Reparto</th><th>Estado</th>
+            </tr>
+          </thead>
+          <tbody id="fefoTbody"></tbody>
+        </table>
+      </div>
+      <p class="status-banner ok" id="fefoStatus" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="pp-section">
+    <h2 class="pp-section-title">Qué demuestra</h2>
+    <ul class="pp-list">{p2.demuestra.map((d) => <li>{d}</li>)}</ul>
+  </section>
+
+  <section class="pp-section">
+    <h2 class="pp-section-title">Modelo de datos</h2>
+    <figure class="captura">
+      <div class="svg-modelo"><img src={p2.svg.src} alt={p2.svg.alt} loading="lazy" /></div>
+      <figcaption>{p2.svg.caption}</figcaption>
+    </figure>
+  </section>
+
+  <section class="pp-section">
+    <h2 class="pp-section-title">Qué no está implementado</h2>
+    <ul class="pp-list">{p2.limites.map((l) => <li>{l}</li>)}</ul>
+  </section>
+</ProyectoLayout>
+
+<script>
+  type Lote = { id: string; caducidad: string; stock: number };
+  const panel = document.querySelector<HTMLElement>('.fefo-panel');
+  if (panel) {
+    const lotes: Lote[] = JSON.parse(panel.dataset.lotes ?? '[]');
+    const total = Number(panel.dataset.total);
+    const rango = document.getElementById('fefoRange') as HTMLInputElement;
+    const salida = document.getElementById('fefoOut') as HTMLOutputElement;
+    const cuerpo = document.getElementById('fefoTbody') as HTMLTableSectionElement;
+    const estado = document.getElementById('fefoStatus') as HTMLElement;
+    const presets = panel.querySelectorAll<HTMLButtonElement>('[data-fefo]');
+
+    const pintar = (cantidad: number) => {
+      rango.value = String(cantidad);
+      salida.textContent = `${cantidad} uds`;
+      presets.forEach((b) =>
+        b.setAttribute('aria-pressed', String(Number(b.dataset.fefo) === cantidad)),
+      );
+
+      const sinStock = cantidad > total;
+      let pendiente = sinStock ? 0 : cantidad;
+      cuerpo.replaceChildren(
+        ...lotes.map((l) => {
+          const usa = Math.min(l.stock, pendiente);
+          pendiente -= usa;
+          const queda = l.stock - usa;
+          const texto = usa === l.stock ? 'Agotado' : usa > 0 ? 'Parcial' : 'Sin tocar';
+          const fila = document.createElement('tr');
+          fila.innerHTML = `
+            <td style="font-weight:700">${l.id}</td>
+            <td>${l.caducidad}</td>
+            <td class="num">${l.stock}</td>
+            <td class="num" style="color:var(--accent-soft);font-weight:700">${usa}</td>
+            <td class="num" style="color:var(--emerald-text)">${queda}</td>
+            <td><div class="mini-bar"><div class="mini-bar-used" style="width:${(usa / l.stock) * 100}%"></div><div class="mini-bar-rem" style="width:${(queda / l.stock) * 100}%"></div></div></td>
+            <td>${texto}</td>`;
+          return fila;
+        }),
+      );
+
+      if (sinStock) {
+        estado.className = 'status-banner err';
+        estado.textContent = `Rechazado: piden ${cantidad} y hay ${total}. No se escribe nada, ni siquiera un lote a medias.`;
+      } else {
+        estado.className = 'status-banner ok';
+        estado.textContent = `Consumo de ${cantidad} uds por orden de caducidad: primero el lote que caduca antes.`;
+      }
+    };
+
+    rango.addEventListener('input', () => pintar(Number(rango.value)));
+    presets.forEach((b) => b.addEventListener('click', () => pintar(Number(b.dataset.fefo))));
+    pintar(100);
+  }
+</script>

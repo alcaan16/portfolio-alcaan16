@@ -1,0 +1,85 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import { rutas, ordenProyectos, type ClaveProyecto } from '../data/rutas';
+
+interface Props {
+  clave: ClaveProyecto;
+  title: string;
+  description: string;
+  eyebrow: string;
+  subtitulo: string;
+  repoUrl: string;
+  meta: string[];
+  kpis: { valor: string; label: string }[];
+}
+
+const { clave, title, description, eyebrow, subtitulo, repoUrl, meta, kpis } = Astro.props;
+const ruta = rutas[clave];
+const i = ordenProyectos.indexOf(clave);
+const anterior = rutas[ordenProyectos[(i + 2) % 3]];
+const siguiente = rutas[ordenProyectos[(i + 1) % 3]];
+const repoCorto = repoUrl.replace('https://', '');
+---
+
+<BaseLayout title={title} description={description} seccion="proyectos">
+  <div class="subpage-bar">
+    <div class="container-narrow subpage-bar-inner">
+      <a href="/#proyectos" class="crumb-back">← Volver a proyectos</a>
+      <span class="crumb-sep" aria-hidden="true">|</span>
+      <span class="crumb-path">alcaan16.es / proyectos / {ruta.nombre}</span>
+    </div>
+  </div>
+
+  <article class="container-narrow project-page">
+    <header class="pp-header">
+      <div class="pp-top-row">
+        <div>
+          <span class="eyebrow">{eyebrow}</span>
+          <h1 class="pp-title">{ruta.nombre}</h1>
+          <p class="pp-subtitle">{subtitulo}</p>
+        </div>
+        <a href={repoUrl} target="_blank" rel="noopener" class="btn-secondary">{repoCorto} ↗</a>
+      </div>
+      <div class="pp-meta">
+        {
+          meta.map((m, j) => (
+            <>
+              {j > 0 && <span aria-hidden="true">·</span>}
+              <span>{m}</span>
+            </>
+          ))
+        }
+      </div>
+    </header>
+
+    <div class="pp-kpis">
+      {
+        kpis.map((k) => (
+          <div class="kpi-box">
+            <>
+              <span class="kpi-val">{k.valor}</span>
+              <span class="kpi-lbl">{k.label}</span>
+            </>
+          </div>
+        ))
+      }
+    </div>
+
+    <slot />
+
+    <nav class="proj-pager" aria-label="Navegación entre proyectos">
+      <a href={anterior.href} class="pager-card">
+        <span class="pager-dir">← Proyecto anterior</span>
+        <span class="pager-name">{anterior.etiqueta} · {anterior.nombre}</span>
+      </a>
+      <a href="/#proyectos" class="pager-card center">
+        <span class="pager-dir">Resumen</span>
+        <span class="pager-name">Volver a proyectos</span>
+      </a>
+      <a href={siguiente.href} class="pager-card right">
+        <span class="pager-dir">Siguiente proyecto →</span>
+        <span class="pager-name">{siguiente.etiqueta} · {siguiente.nombre}</span>
+      </a>
+    </nav>
+  </article>
+</BaseLayout>

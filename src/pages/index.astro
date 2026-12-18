@@ -1,30 +1,488 @@
 ---
-import Contacto from '../components/Contacto.astro';
-import Hero from '../components/Hero.astro';
-import OtrosProyectos from '../components/OtrosProyectos.astro';
-import ProyectoP1 from '../components/ProyectoP1.astro';
-import ProyectoP2 from '../components/ProyectoP2.astro';
-import ProyectoP3 from '../components/ProyectoP3.astro';
-import StackCertificaciones from '../components/StackCertificaciones.astro';
-import Topbar from '../components/Topbar.astro';
-import Trayectoria from '../components/Trayectoria.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Ticket from '../components/Ticket.astro';
+import { certificaciones } from '../data/certificaciones';
+import { hitos } from '../data/trayectoria';
+import { stackSap, stackNoSap, stackNota } from '../data/stack';
+import { otrosProyectos } from '../data/otrosProyectos';
+import { rutas } from '../data/rutas';
 
-const title = 'Ángel Alférez Castro · SAP ABAP Developer';
+const title = 'Ángel Alférez Castro · SAP Developer y administrador de sistemas';
 const description =
-  'Desarrollador SAP ABAP Cloud con ocho años de logística en industria cárnica. Tres proyectos publicados (RAP, CAP, Integration Suite) y 5× SAP Certified 2026.';
+  'Desarrollador SAP (ABAP Cloud, CAP, Integration Suite) y Técnico Superior en Administración de Sistemas Informáticos, con ocho años de logística en industria cárnica. Tres proyectos publicados y 5× SAP Certified 2026.';
+
+const proyectos = [
+  {
+    ruta: rutas.p1,
+    eyebrow: 'P1 · RAP / ABAP Cloud',
+    resumen:
+      'Recepción de mercancía con lote, doble unidad de medida (Catch Weight) y control de desviaciones.',
+    chips: ['32 tests', '0/0 ATC', '10 vistas CDS'],
+  },
+  {
+    ruta: rutas.p2,
+    eyebrow: 'P2 · SAP CAP / Node.js',
+    resumen:
+      'Trazabilidad del lote de proveedor al producto terminado, con consumo FEFO automático y atómico.',
+    chips: ['8 entidades', 'FEFO', '2 operaciones'],
+  },
+  {
+    ruta: rutas.p3,
+    eyebrow: 'P3 · Integration Suite',
+    resumen:
+      'iFlow que toma los lotes de P1, filtra borradores y entrega alertas de caducidad, con Exception Subprocess probada.',
+    chips: ['3 Groovy', 'Exception Subprocess', 'HTTPS'],
+  },
+];
+
+// Formato de examen de cada certificación
+const formato: Record<string, { texto: string; live?: boolean }> = {
+  C_ABAPD: { texto: 'Sistema en vivo', live: true },
+  C_CPE: { texto: 'Sistema en vivo', live: true },
+  C_CPI: { texto: 'Sistema en vivo', live: true },
+  C_FIORD: { texto: 'Entrevista con IA' },
+  C_JSD: { texto: 'Examen práctico' },
+};
+
+// Formación académica, de más reciente a más antigua
+const formacion = [
+  {
+    periodo: '2026',
+    titulo: 'Formación oficial SAP · 270 horas',
+    centro: 'Experis Academy',
+    detalle:
+      'IFCT0097 Desarrollador SAP Back-End ABAP Cloud (205 h) e IFCT0244 SAP Business Technology Platform (65 h).',
+  },
+  {
+    periodo: '2008 - 2010',
+    titulo: 'Técnico Superior en Administración de Sistemas Informáticos (ASI)',
+    centro: 'I.E.S. Gran Capitán · Córdoba',
+    detalle:
+      'Ciclo formativo de grado superior: sistemas operativos, redes, bases de datos y administración de servidores.',
+  },
+  {
+    periodo: '2007',
+    titulo: 'Formador ocupacional · 380 horas',
+    centro: 'FAECTA · CIAC (Fuente Palmera)',
+    detalle: 'Formación para impartir formación profesional para el empleo.',
+  },
+];
+
+// Trayectoria: lo más reciente arriba
+const hitosRecientes = [...hitos].reverse();
 ---
 
 <BaseLayout title={title} description={description}>
-  <Topbar />
-  <main id="main">
-    <Hero />
-    <ProyectoP1 />
-    <ProyectoP2 />
-    <ProyectoP3 />
-    <StackCertificaciones />
-    <Trayectoria />
-    <OtrosProyectos />
-  </main>
-  <Contacto />
+  <section class="hero-wrap">
+    <div class="hero-dots" aria-hidden="true"></div>
+    <div class="hero-aura" aria-hidden="true"></div>
+
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <p class="status-pill">
+            <span class="live-dot" aria-hidden="true"></span>
+            SAP Developer · Administrador de sistemas
+          </p>
+
+          <h1 class="hero-title">
+            Los mejores developers SAP son <span class="shimmer-word">traductores</span> entre negocio
+            y tecnología
+          </h1>
+
+          <p class="hero-lead">
+            Técnico Superior en Administración de Sistemas Informáticos, con ocho años llevando
+            recepción, lotes y doble unidad de medida en una planta cárnica. Cinco certificaciones
+            SAP en 2026 y tres proyectos que recorren ese mismo proceso en código.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#proyectos" class="btn-primary">Ver proyectos</a>
+            <a href="#contacto" class="btn-secondary">Contacto</a>
+            <a
+              class="btn-ghost"
+              href="/CV_Angel_Alferez_SAP_ABAP_Developer.pdf"
+              target="_blank"
+              rel="noopener"
+            >
+              Descargar CV ↓
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-ticket-col">
+          <Ticket />
+          <a href={rutas.p1.href} class="ticket-caption">Ver esta regla en P1 →</a>
+        </div>
+      </div>
+
+      <div class="creds-band">
+        <div class="cred-cell">
+          <span class="cred-val">5×</span>
+          <span class="cred-label">SAP Certified 2026</span>
+          <span class="cred-sub">ABAP · CAP · CPI · Fiori · Joule</span>
+        </div>
+        <div class="cred-cell">
+          <span class="cred-val">8 años</span>
+          <span class="cred-label">Planta y ERP LIBRA</span>
+          <span class="cred-sub">Industria cárnica</span>
+        </div>
+        <div class="cred-cell">
+          <span class="cred-val">30.000 kg</span>
+          <span class="cred-label">Recepción diaria</span>
+          <span class="cred-sub">Catch Weight y FEFO</span>
+        </div>
+        <div class="cred-cell">
+          <span class="cred-val">3 proyectos</span>
+          <span class="cred-label">Hilo P1 → P2 → P3</span>
+          <span class="cred-sub">Código en GitHub</span>
+        </div>
+        <div class="cred-cell">
+          <span class="cred-val">Córdoba</span>
+          <span class="cred-label">Cerca de Sevilla y Málaga</span>
+          <span class="cred-sub">Remoto, híbrido o presencial</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="proyectos">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Proyectos conectados</span>
+        <h2 class="section-title">Del muelle de descarga a la alerta de caducidad</h2>
+        <p class="section-sub">
+          Tres repositorios sobre el mismo proceso. Cada uno tiene su página con la arquitectura,
+          las pruebas y las capturas.
+        </p>
+      </div>
+
+      <div class="flow-strip">
+        <svg
+          viewBox="0 0 920 76"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          role="img"
+          aria-label="Flujo de P1 a P2 y de P2 a P3"
+        >
+          <line x1="274" y1="38" x2="326" y2="38" stroke="#a78bfa" stroke-width="1.8" class="flujo"
+          ></line>
+          <polygon points="325,33 335,38 325,43" fill="#a78bfa"></polygon>
+          <line x1="594" y1="38" x2="646" y2="38" stroke="#a78bfa" stroke-width="1.8" class="flujo"
+          ></line>
+          <polygon points="645,33 655,38 645,43" fill="#a78bfa"></polygon>
+          <a href={rutas.p1.href}>
+            <rect
+              x="6"
+              y="10"
+              width="266"
+              height="56"
+              rx="10"
+              fill="#17171f"
+              stroke="rgba(255,255,255,0.12)"
+              stroke-width="1.2"></rect>
+            <text
+              x="22"
+              y="34"
+              font-family="JetBrains Mono, monospace"
+              font-size="11.5"
+              font-weight="700"
+              fill="#a78bfa">01 · Recepción (RAP)</text
+            >
+            <text
+              x="22"
+              y="52"
+              font-family="JetBrains Mono, monospace"
+              font-size="11"
+              fill="#a1a1aa">zgr-goods-receipt</text
+            >
+          </a>
+          <a href={rutas.p2.href}>
+            <rect
+              x="336"
+              y="10"
+              width="256"
+              height="56"
+              rx="10"
+              fill="#17171f"
+              stroke="rgba(255,255,255,0.12)"
+              stroke-width="1.2"></rect>
+            <text
+              x="352"
+              y="34"
+              font-family="JetBrains Mono, monospace"
+              font-size="11.5"
+              font-weight="700"
+              fill="#a78bfa">02 · Trazabilidad FEFO (CAP)</text
+            >
+            <text
+              x="352"
+              y="52"
+              font-family="JetBrains Mono, monospace"
+              font-size="11"
+              fill="#a1a1aa">cap-lot-traceability</text
+            >
+          </a>
+          <a href={rutas.p3.href}>
+            <rect
+              x="656"
+              y="10"
+              width="258"
+              height="56"
+              rx="10"
+              fill="#17171f"
+              stroke="rgba(255,255,255,0.12)"
+              stroke-width="1.2"></rect>
+            <text
+              x="672"
+              y="34"
+              font-family="JetBrains Mono, monospace"
+              font-size="11.5"
+              font-weight="700"
+              fill="#a78bfa">03 · Alertas (CPI)</text
+            >
+            <text
+              x="672"
+              y="52"
+              font-family="JetBrains Mono, monospace"
+              font-size="11"
+              fill="#a1a1aa">cpi-expiry-alerts</text
+            >
+          </a>
+        </svg>
+      </div>
+
+      <div class="projects-grid">
+        {
+          proyectos.map((p) => (
+            <article class="card proj-card">
+              <span class="proj-eyebrow">{p.eyebrow}</span>
+              <h3 class="proj-name">{p.ruta.nombre}</h3>
+              <p class="proj-summary">{p.resumen}</p>
+              <div class="proj-metrics">
+                {p.chips.map((c) => (
+                  <span class="metric-chip">{c}</span>
+                ))}
+              </div>
+              <a href={p.ruta.href} class="proj-cta">
+                <span>Ver proyecto</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="stack">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Certificaciones y stack</span>
+        <h2 class="section-title">Cinco certificaciones SAP en 2026</h2>
+      </div>
+
+      <div class="certs-grid">
+        {
+          certificaciones.map((c, i) => (
+            <article class:list={['card', 'cert-card', i < 3 ? 'span-2' : 'span-3']}>
+              <div>
+                <div class="cert-top">
+                  <span class="cert-code">{c.codigo}</span>
+                  <span class:list={['cert-badge', { live: formato[c.codigo]?.live }]}>
+                    {formato[c.codigo]?.texto}
+                  </span>
+                </div>
+                <h3 class="cert-name">{c.nombre.replace(/^SAP Certified( Associate)? · /, '')}</h3>
+              </div>
+              <div class="cert-foot">
+                <span>{c.anio}</span>
+                {c.proyecto ? (
+                  <a href={c.proyecto.ancla} class="cert-link">
+                    Ver {c.proyecto.etiqueta.split(' · ')[0]} →
+                  </a>
+                ) : (
+                  <span>Sin proyecto propio todavía</span>
+                )}
+              </div>
+            </article>
+          ))
+        }
+      </div>
+
+      <div class="stack-grid">
+        <div class="card stack-box">
+          <h3 class="stack-title">SAP · con proyecto publicado</h3>
+          <div class="pills">{stackSap.map((t) => <span class="pill accent">{t}</span>)}</div>
+        </div>
+        <div class="card stack-box">
+          <h3 class="stack-title">Web y API · desarrollo propio</h3>
+          <div class="pills">{stackNoSap.map((t) => <span class="pill">{t}</span>)}</div>
+        </div>
+      </div>
+
+      <p class="nota">{stackNota}</p>
+    </div>
+  </section>
+
+  <section class="section" id="formacion">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Formación académica</span>
+        <h2 class="section-title">Titulación y formación oficial</h2>
+      </div>
+      <div class="formacion-grid">
+        {
+          formacion.map((f) => (
+            <article class="card form-card">
+              <span class="t-year">{f.periodo}</span>
+              <h3 class="t-title">{f.titulo}</h3>
+              <p class="t-sub">{f.centro}</p>
+              <p class="t-desc">{f.detalle}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="trayectoria">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Recorrido profesional</span>
+        <h2 class="section-title">Trayectoria</h2>
+      </div>
+
+      <div class="timeline">
+        {
+          hitosRecientes.map((h, i) => (
+            <article class:list={['card', 't-item', { current: i === 0 }]}>
+              <span class="t-dot" aria-hidden="true" />
+              <span class="t-year">{h.periodo}</span>
+              <h3 class="t-title">{h.titulo}</h3>
+              {h.subtitulo && <p class="t-sub">{h.subtitulo}</p>}
+              {h.cifras && (
+                <div class="t-metrics">
+                  {h.cifras.map((c) => (
+                    <span class="metric-chip">
+                      {c.valor} {c.label}
+                    </span>
+                  ))}
+                </div>
+              )}
+              {h.parrafos.map((p) => (
+                <p class="t-desc">{p}</p>
+              ))}
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="otros">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Base técnica web y API</span>
+        <h2 class="section-title">Proyectos web propios</h2>
+        <p class="section-sub">
+          Lo que hice en Node.js, React y Astro antes de SAP, y que se nota en CAP.
+        </p>
+      </div>
+
+      <div class="web-grid">
+        {
+          otrosProyectos.map((o) => (
+            <article class="card web-card">
+              <h3 class="web-title">{o.nombre}</h3>
+              <div class="pills">
+                {o.stack.map((t) => (
+                  <span class="pill">{t}</span>
+                ))}
+              </div>
+              <p class="web-desc">{o.descripcion}</p>
+              <a href={o.repoUrl} target="_blank" rel="noopener" class="web-link">
+                {o.repoUrl.replace('https://', '')} ↗
+              </a>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contacto">
+    <div class="container">
+      <div class="card contact-card">
+        <span class="eyebrow">Contacto</span>
+        <h2 class="contact-title">Hablemos de entradas de mercancía</h2>
+        <p class="contact-sub">
+          Con base en Córdoba, cerca de Sevilla y Málaga. Si quieres hablar de lotes, de
+          integraciones o de por qué 500 pollos no pueden pesar 6.500 kg, escríbeme.
+        </p>
+
+        <div class="email-bar">
+          <a class="email-val" href="mailto:angelalferezcastro@gmail.com"
+            >angelalferezcastro@gmail.com</a
+          >
+          <button class="copy-email-btn" id="copiarEmail" type="button">Copiar email</button>
+        </div>
+
+        <div class="contact-actions">
+          <a href="https://github.com/alcaan16" target="_blank" rel="noopener" class="btn-secondary"
+            >GitHub · alcaan16 ↗</a
+          >
+          <a
+            href="https://www.linkedin.com/in/alcaan-dev"
+            target="_blank"
+            rel="noopener"
+            class="btn-secondary">LinkedIn · alcaan-dev ↗</a
+          >
+          <a
+            href="/CV_Angel_Alferez_SAP_ABAP_Developer.pdf"
+            target="_blank"
+            rel="noopener"
+            class="btn-secondary">CV (ES)</a
+          >
+          <a
+            href="/CV_Angel_Alferez_SAP_ABAP_Developer_EN.pdf"
+            target="_blank"
+            rel="noopener"
+            class="btn-secondary">CV (EN)</a
+          >
+        </div>
+      </div>
+    </div>
+  </section>
 </BaseLayout>
+
+<script is:inline>
+  // Los enlaces antiguos (alcaan16.es/#p1) llevan a la página nueva de cada proyecto
+  (function () {
+    var destinos = {
+      '#p1': '/proyectos/zgr-goods-receipt/',
+      '#p2': '/proyectos/cap-lot-traceability/',
+      '#p3': '/proyectos/cpi-expiry-alerts/',
+      '#otros-proyectos': '/#otros',
+    };
+    var d = destinos[location.hash];
+    if (d) location.replace(d);
+  })();
+</script>
+
+<script>
+  const boton = document.getElementById('copiarEmail');
+  boton?.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText('angelalferezcastro@gmail.com');
+      boton.textContent = '✓ Copiado';
+      boton.classList.add('copied');
+      setTimeout(() => {
+        boton.textContent = 'Copiar email';
+        boton.classList.remove('copied');
+      }, 2000);
+    } catch {
+      window.location.href = 'mailto:angelalferezcastro@gmail.com';
+    }
+  });
+</script>
