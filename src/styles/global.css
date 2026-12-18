@@ -1758,19 +1758,10 @@ li code {
   }
 }
 
-/* Reducir movimiento: se para el brillo del titular y los desplazamientos */
+/* Reducir movimiento: se paran los desplazamientos de las tarjetas */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  .shimmer-word {
-    animation: none;
-  }
-
-  .shimmer-word {
-    background: none;
-    color: var(--accent-soft);
   }
 
   .card,
