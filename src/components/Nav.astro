@@ -1,0 +1,72 @@
+---
+interface Props {
+  seccion: 'inicio' | 'proyectos';
+}
+
+const { seccion } = Astro.props;
+const enlaces = [
+  { texto: 'Proyectos', href: '/#proyectos' },
+  { texto: 'Stack', href: '/#stack' },
+  { texto: 'Trayectoria', href: '/#trayectoria' },
+  { texto: 'Contacto', href: '/#contacto' },
+];
+---
+
+<header class="navbar">
+  <div class="container nav-inner">
+    <a href="/" class="brand">
+      <span class="brand-name">Ángel Alférez Castro</span>
+      <span class="brand-badge">alcaan16</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Navegación principal">
+      {
+        enlaces.map((e) => (
+          <a
+            href={e.href}
+            class="nav-link"
+            aria-current={seccion === 'proyectos' && e.texto === 'Proyectos' ? 'page' : undefined}
+          >
+            {e.texto}
+          </a>
+        ))
+      }
+      <a
+        class="nav-cv"
+        href="/CV_Angel_Alferez_SAP_ABAP_Developer.pdf"
+        target="_blank"
+        rel="noopener"
+      >
+        CV <span aria-hidden="true">↓</span>
+      </a>
+    </nav>
+
+    <details class="menu-movil">
+      <summary aria-label="Abrir menú">
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+      </summary>
+      <div class="menu-movil__panel">
+        <a href="/">Inicio</a>
+        {enlaces.map((e) => <a href={e.href}>{e.texto}</a>)}
+        <a href="/CV_Angel_Alferez_SAP_ABAP_Developer.pdf" target="_blank" rel="noopener"
+          >Descargar CV (ES)</a
+        >
+        <a href="/CV_Angel_Alferez_SAP_ABAP_Developer_EN.pdf" target="_blank" rel="noopener"
+          >Download CV (EN)</a
+        >
+      </div>
+    </details>
+  </div>
+</header>

@@ -1,13 +1,15 @@
 ---
 import '../styles/global.css';
-import VolverArriba from '../components/VolverArriba.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
 
 interface Props {
   title: string;
   description: string;
+  seccion?: 'inicio' | 'proyectos';
 }
 
-const { title, description } = Astro.props;
+const { title, description, seccion = 'inicio' } = Astro.props;
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : Astro.url.pathname;
 const ogImage = Astro.site ? new URL('/og.png', Astro.site).href : '/og.png';
 
@@ -60,19 +62,41 @@ const jsonLd = {
       content="Portfolio de Ángel Alférez Castro, SAP ABAP Developer, con el ticket de báscula de la validación de peso medio por pieza"
     />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#0f1a21" />
+    <meta name="theme-color" content="#09090b" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@400;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body id="top">
     <a class="skip-link" href="#main">Saltar al contenido</a>
-    <slot />
-    <VolverArriba />
-    <script is:inline data-goatcounter="https://alcaan16.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+    <Nav seccion={seccion} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      // Foco de luz que sigue al cursor en las tarjetas
+      document.querySelectorAll<HTMLElement>('.card').forEach((card) => {
+        card.addEventListener('pointermove', (e) => {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+          card.style.setProperty('--my', `${e.clientY - r.top}px`);
+        });
+      });
+
+      // El menú móvil se cierra al elegir una sección
+      document.querySelectorAll<HTMLAnchorElement>('.menu-movil__panel a').forEach((a) => {
+        a.addEventListener('click', () => a.closest('details')?.removeAttribute('open'));
+      });
+    </script>
+    <script
+      is:inline
+      data-goatcounter="https://alcaan16.goatcounter.com/count"
+      async
+      src="//gc.zgo.at/count.js"></script>
   </body>
 </html>

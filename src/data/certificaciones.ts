@@ -12,19 +12,19 @@ export const certificaciones: Certificacion[] = [
     codigo: 'C_ABAPD',
     nombre: 'SAP Certified Associate · Back-End Developer, ABAP Cloud',
     anio: '2026',
-    proyecto: { etiqueta: 'P1 · zgr-goods-receipt', ancla: '#p1' },
+    proyecto: { etiqueta: 'P1 · zgr-goods-receipt', ancla: '/proyectos/zgr-goods-receipt/' },
   },
   {
     codigo: 'C_CPE',
     nombre: 'SAP Certified Associate · Backend Developer, SAP Cloud Application Programming Model',
     anio: '2026',
-    proyecto: { etiqueta: 'P2 · cap-lot-traceability', ancla: '#p2' },
+    proyecto: { etiqueta: 'P2 · cap-lot-traceability', ancla: '/proyectos/cap-lot-traceability/' },
   },
   {
     codigo: 'C_CPI',
     nombre: 'SAP Certified Associate · Integration Developer',
     anio: '2026',
-    proyecto: { etiqueta: 'P3 · cpi-expiry-alerts', ancla: '#p3' },
+    proyecto: { etiqueta: 'P3 · cpi-expiry-alerts', ancla: '/proyectos/cpi-expiry-alerts/' },
   },
   {
     codigo: 'C_FIORD',
