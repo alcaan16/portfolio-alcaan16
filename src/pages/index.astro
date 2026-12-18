@@ -7,9 +7,9 @@ import { stackSap, stackNoSap, stackNota } from '../data/stack';
 import { otrosProyectos } from '../data/otrosProyectos';
 import { rutas } from '../data/rutas';
 
-const title = 'Ángel Alférez Castro · SAP Developer';
+const title = 'Ángel Alférez Castro · SAP Developer y administrador de sistemas';
 const description =
-  'Desarrollador SAP (ABAP Cloud, CAP, Integration Suite) con ocho años de logística en industria cárnica. Tres proyectos publicados y 5× SAP Certified 2026.';
+  'Desarrollador SAP (ABAP Cloud, CAP, Integration Suite) y Técnico Superior en Administración de Sistemas Informáticos, con ocho años de logística en industria cárnica. Tres proyectos publicados y 5× SAP Certified 2026.';
 
 const proyectos = [
   {
@@ -44,6 +44,30 @@ const formato: Record<string, { texto: string; live?: boolean }> = {
   C_JSD: { texto: 'Examen práctico' },
 };
 
+// Formación académica, de más reciente a más antigua
+const formacion = [
+  {
+    periodo: '2026',
+    titulo: 'Formación oficial SAP · 270 horas',
+    centro: 'Experis Academy',
+    detalle:
+      'IFCT0097 Desarrollador SAP Back-End ABAP Cloud (205 h) e IFCT0244 SAP Business Technology Platform (65 h).',
+  },
+  {
+    periodo: '2008 - 2010',
+    titulo: 'Técnico Superior en Administración de Sistemas Informáticos (ASI)',
+    centro: 'I.E.S. Gran Capitán · Córdoba',
+    detalle:
+      'Ciclo formativo de grado superior: sistemas operativos, redes, bases de datos y administración de servidores.',
+  },
+  {
+    periodo: '2007',
+    titulo: 'Formador ocupacional · 380 horas',
+    centro: 'FAECTA · CIAC (Fuente Palmera)',
+    detalle: 'Formación para impartir formación profesional para el empleo.',
+  },
+];
+
 // Trayectoria: lo más reciente arriba
 const hitosRecientes = [...hitos].reverse();
 ---
@@ -58,7 +82,7 @@ const hitosRecientes = [...hitos].reverse();
         <div>
           <p class="status-pill">
             <span class="live-dot" aria-hidden="true"></span>
-            SAP Developer · ABAP Cloud · BTP
+            SAP Developer · Administrador de sistemas
           </p>
 
           <h1 class="hero-title">
@@ -67,9 +91,9 @@ const hitosRecientes = [...hitos].reverse();
           </h1>
 
           <p class="hero-lead">
-            Ocho años llevando recepción, lotes y doble unidad de medida en una planta cárnica.
-            Cinco certificaciones SAP en 2026 y tres proyectos que recorren ese mismo proceso en
-            código.
+            Técnico Superior en Administración de Sistemas Informáticos, con ocho años llevando
+            recepción, lotes y doble unidad de medida en una planta cárnica. Cinco certificaciones
+            SAP en 2026 y tres proyectos que recorren ese mismo proceso en código.
           </p>
 
           <div class="hero-actions">
@@ -141,23 +165,9 @@ const hitosRecientes = [...hitos].reverse();
           role="img"
           aria-label="Flujo de P1 a P2 y de P2 a P3"
         >
-          <line
-            x1="274"
-            y1="38"
-            x2="326"
-            y2="38"
-            stroke="#a78bfa"
-            stroke-width="1.8"
-            class="dash-anim"></line>
+          <line x1="274" y1="38" x2="326" y2="38" stroke="#a78bfa" stroke-width="1.8"></line>
           <polygon points="325,33 335,38 325,43" fill="#a78bfa"></polygon>
-          <line
-            x1="594"
-            y1="38"
-            x2="646"
-            y2="38"
-            stroke="#a78bfa"
-            stroke-width="1.8"
-            class="dash-anim"></line>
+          <line x1="594" y1="38" x2="646" y2="38" stroke="#a78bfa" stroke-width="1.8"></line>
           <polygon points="645,33 655,38 645,43" fill="#a78bfa"></polygon>
           <a href={rutas.p1.href}>
             <rect
@@ -310,6 +320,27 @@ const hitosRecientes = [...hitos].reverse();
       </div>
 
       <p class="nota">{stackNota}</p>
+    </div>
+  </section>
+
+  <section class="section" id="formacion">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Formación académica</span>
+        <h2 class="section-title">Titulación y formación oficial</h2>
+      </div>
+      <div class="formacion-grid">
+        {
+          formacion.map((f) => (
+            <article class="card form-card">
+              <span class="t-year">{f.periodo}</span>
+              <h3 class="t-title">{f.titulo}</h3>
+              <p class="t-sub">{f.centro}</p>
+              <p class="t-desc">{f.detalle}</p>
+            </article>
+          ))
+        }
+      </div>
     </div>
   </section>
 

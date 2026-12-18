@@ -666,17 +666,6 @@ li code {
   stroke: var(--accent-soft);
 }
 
-.dash-anim {
-  stroke-dasharray: 5 5;
-  animation: flujo 1.6s linear infinite;
-}
-
-@keyframes flujo {
-  to {
-    stroke-dashoffset: -20;
-  }
-}
-
 /* Tarjetas de proyecto */
 .projects-grid {
   display: grid;
@@ -966,6 +955,51 @@ li code {
   flex-wrap: wrap;
   gap: 7px;
   margin: 10px 0 12px;
+}
+
+/* Formación académica */
+.formacion-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.form-card {
+  padding: 20px 22px;
+}
+
+/* Botón flotante de volver arriba */
+.volver-arriba {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 90;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: rgba(20, 20, 27, 0.92);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+  font-size: 1.1rem;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.15s ease,
+    visibility 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.volver-arriba.is-visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.volver-arriba:hover {
+  border-color: var(--accent-border);
+  background: var(--accent-subtle);
 }
 
 /* Otros proyectos */
@@ -1646,6 +1680,7 @@ li code {
 
   .projects-grid,
   .web-grid,
+  .formacion-grid,
   .spec-grid-3,
   .proj-pager {
     grid-template-columns: 1fr;
@@ -1712,14 +1747,13 @@ li code {
   }
 }
 
-/* Reducir movimiento: se para el brillo, el flujo del diagrama y los desplazamientos */
+/* Reducir movimiento: se para el brillo del titular y los desplazamientos */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  .shimmer-word,
-  .dash-anim {
+  .shimmer-word {
     animation: none;
   }
 

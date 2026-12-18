@@ -1,0 +1,17 @@
+---
+// Botón flotante de vuelta al inicio. Aparece al bajar; sin JS no se muestra.
+---
+
+<a class="volver-arriba" href="#top" aria-label="Volver arriba" hidden>
+  <span aria-hidden="true">↑</span>
+</a>
+
+<script>
+  const boton = document.querySelector<HTMLAnchorElement>('.volver-arriba');
+  if (boton) {
+    boton.hidden = false;
+    const actualizar = () => boton.classList.toggle('is-visible', window.scrollY > 600);
+    window.addEventListener('scroll', actualizar, { passive: true });
+    actualizar();
+  }
+</script>

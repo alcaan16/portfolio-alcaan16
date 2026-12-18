@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
+import VolverArriba from '../components/VolverArriba.astro';
 
 interface Props {
   title: string;
@@ -18,7 +19,7 @@ const jsonLd = {
   '@type': 'Person',
   name: 'Ángel Alférez Castro',
   alternateName: 'alcaan16',
-  jobTitle: 'SAP ABAP Developer',
+  jobTitle: 'SAP Developer y administrador de sistemas',
   email: 'mailto:angelalferezcastro@gmail.com',
   url: 'https://alcaan16.es',
   address: {
@@ -28,6 +29,10 @@ const jsonLd = {
     addressCountry: 'ES',
   },
   sameAs: ['https://github.com/alcaan16', 'https://www.linkedin.com/in/alcaan-dev'],
+  hasCredential: {
+    '@type': 'EducationalOccupationalCredential',
+    name: 'Técnico Superior en Administración de Sistemas Informáticos',
+  },
   knowsAbout: [
     'ABAP Cloud',
     'RAP',
@@ -78,6 +83,7 @@ const jsonLd = {
       <slot />
     </main>
     <Footer />
+    <VolverArriba />
     <script>
       // Foco de luz que sigue al cursor en las tarjetas
       document.querySelectorAll<HTMLElement>('.card').forEach((card) => {

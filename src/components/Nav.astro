@@ -5,6 +5,7 @@ interface Props {
 
 const { seccion } = Astro.props;
 const enlaces = [
+  { texto: 'Inicio', href: '/' },
   { texto: 'Proyectos', href: '/#proyectos' },
   { texto: 'Stack', href: '/#stack' },
   { texto: 'Trayectoria', href: '/#trayectoria' },
@@ -58,7 +59,6 @@ const enlaces = [
         </svg>
       </summary>
       <div class="menu-movil__panel">
-        <a href="/">Inicio</a>
         {enlaces.map((e) => <a href={e.href}>{e.texto}</a>)}
         <a href="/CV_Angel_Alferez_SAP_ABAP_Developer.pdf" target="_blank" rel="noopener"
           >Descargar CV (ES)</a
