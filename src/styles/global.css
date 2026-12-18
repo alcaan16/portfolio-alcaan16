@@ -13,7 +13,7 @@
 
   --text: #f4f4f6;
   --text-secondary: #a1a1aa;
-  --text-muted: #8b8b95;
+  --text-muted: #9c9ca6;
 
   --accent: #8b5cf6;
   --accent-soft: #a78bfa;
@@ -494,7 +494,7 @@ li code {
 }
 
 .ticket-top-right {
-  color: #8a99ab;
+  color: #a3b0bf;
   white-space: nowrap;
 }
 
@@ -1014,6 +1014,14 @@ li code {
 }
 
 /* Otros proyectos */
+.web-card .pills {
+  gap: 5px;
+}
+
+.web-card .pill {
+  padding: 3px 7px;
+}
+
 .web-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
