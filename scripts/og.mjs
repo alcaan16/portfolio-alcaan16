@@ -83,6 +83,7 @@ const codigo = await new Promise((ok) => {
     navegador,
     [
       '--headless',
+      ...(process.getuid?.() === 0 ? ['--no-sandbox'] : []),
       '--disable-gpu',
       '--hide-scrollbars',
       `--force-device-scale-factor=${ESCALA}`,
