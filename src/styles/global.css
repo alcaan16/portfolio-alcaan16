@@ -662,6 +662,17 @@ li code {
   display: block;
 }
 
+.flujo {
+  stroke-dasharray: 5 5;
+  animation: flujo 1.4s linear infinite;
+}
+
+@keyframes flujo {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
 .flow-strip a:hover rect {
   stroke: var(--accent-soft);
 }
