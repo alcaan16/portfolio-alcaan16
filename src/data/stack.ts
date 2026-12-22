@@ -4,6 +4,7 @@ export const stackSap = [
   'RAP',
   'CDS view entities',
   'OData V4',
+  'SAP Fiori Elements',
   'ABAP Unit',
   'ATC',
   'Clean Core',
@@ -34,5 +35,4 @@ export const stackNoSap = [
   'Git',
 ];
 
-export const stackNota =
-  'Cada tecnología SAP de esta lista tiene un proyecto publicado detrás. El siguiente es una app Fiori Elements sobre P1.';
+export const stackNota = 'Cada tecnología SAP de esta lista tiene un proyecto publicado detrás.';

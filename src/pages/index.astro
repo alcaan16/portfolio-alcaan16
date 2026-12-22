@@ -298,9 +298,15 @@ const hitosRecientes = [...hitos].reverse();
               <div class="cert-foot">
                 <span>{c.anio}</span>
                 {c.proyecto ? (
-                  <a href={c.proyecto.ancla} class="cert-link">
-                    Ver {c.proyecto.etiqueta.split(' · ')[0]} →
-                  </a>
+                  c.proyecto.ancla.startsWith('http') ? (
+                    <a href={c.proyecto.ancla} class="cert-link" target="_blank" rel="noopener">
+                      Ver {c.proyecto.etiqueta.split(' · ')[0]} ↗
+                    </a>
+                  ) : (
+                    <a href={c.proyecto.ancla} class="cert-link">
+                      Ver {c.proyecto.etiqueta.split(' · ')[0]} →
+                    </a>
+                  )
                 ) : (
                   <span>Sin proyecto propio todavía</span>
                 )}
