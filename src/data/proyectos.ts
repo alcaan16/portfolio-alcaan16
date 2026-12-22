@@ -1,4 +1,4 @@
-// Contenido de los tres proyectos SAP.
+// Contenido de los cuatro proyectos SAP.
 import type { ImageMetadata } from 'astro';
 
 import p1Arbol from '../assets/img/p1/01-arbol-tres-niveles.png';
@@ -15,6 +15,12 @@ import p3RunStepsOk from '../assets/img/p3/02-run-steps-exitoso.png';
 import p3Receptor from '../assets/img/p3/03-receptor-terminal.png';
 import p3FalloCapturado from '../assets/img/p3/04a-fallo-capturado.png';
 import p3Completed from '../assets/img/p3/04b-mensaje-completed.png';
+
+import p4Lista from '../assets/img/p4/01-lista.png';
+import p4Entrada from '../assets/img/p4/02-entrada.png';
+import p4Posicion from '../assets/img/p4/03-posicion.png';
+import p4Lote from '../assets/img/p4/04-lote.png';
+import p4SideEffect from '../assets/img/p4/05-side-effect.png';
 
 export interface Captura {
   src: ImageMetadata;
@@ -188,7 +194,7 @@ export const p3 = {
   queResuelve:
     'Conecta la recepción de mercancía con lote de zgr-goods-receipt con una aplicación externa de alertas de vida útil: toma el dato de lote y caducidad que la recepción ya produce y lo entrega a un sistema que clasifica cada lote como caducado, próximo a caducar u ok.',
   porQueEsteCaso:
-    'El caso previsto era «sincronización de maestro de materiales», el ejercicio estándar de cualquier curso de Integration Suite. Se descartó porque P1 no gestiona maestros de material: gestiona entradas de mercancía con lote y caducidad. Este caso mantiene el mismo hilo funcional corriendo por los tres proyectos.',
+    'El caso previsto era «sincronización de maestro de materiales», el ejercicio estándar de cualquier curso de Integration Suite. Se descartó porque P1 no gestiona maestros de material: gestiona entradas de mercancía con lote y caducidad. Este caso mantiene el mismo hilo funcional corriendo por todos los proyectos.',
   arquitectura: `Start Timer → Content Modifier (payload de muestra) → Groovy: filtrar borradores
 → Groovy: mapear formato receptor → Request Reply (HTTPS) → receptor Node/Express
 [Exception Subprocess con Groovy: capturar fallo]`,
@@ -243,5 +249,77 @@ export const p3 = {
       texto:
         'El receptor corre en local y se expone a Internet con un túnel de ngrok. La llamada HTTPS del iFlow sale de la nube de Integration Suite, cruza Internet y llega al proceso local. No todo está simulado: solo la parte con un bloqueo de permisos genuino, señalado con precisión.',
     },
+  ],
+};
+
+export const p4 = {
+  id: 'p4',
+  nombre: 'fiori-goods-receipt',
+  tagline: 'La pantalla de la entrada de mercancía, en Fiori Elements',
+  repoUrl: 'https://github.com/alcaan16/fiori-goods-receipt',
+  stackLinea: 'SAP Fiori Elements · OData V4 · SAPUI5 · CAP · OPA5',
+  publicado: '18 · 12 · 2026',
+  queResuelve:
+    'En el muelle de recepción hay tres preguntas que se repiten cada mañana: qué entradas tienen una desviación pendiente, si esa desviación se acepta y con qué motivo, y qué lotes caducan antes. P1 ya tenía las reglas; le faltaba una pantalla que contestara a esas preguntas sin leer códigos.',
+  estado:
+    'La app se ejecuta en local contra una réplica en CAP del servicio de P1, con la misma ruta OData, las mismas entidades, campos y acciones. El trial de SAP BTP está fuera de servicio desde finales de noviembre de 2026, así que los cambios que P1 necesita en RAP están escritos y sin activar.',
+  arquitectura: `contrato OData V4 de P1 (ZUI_GR_RECEIPT_O4)
+├── p1-local/        réplica en CAP: la que se ejecuta hoy
+├── p1-rap/          cambios para P1 en RAP: escritos, sin activar
+└── receiptmanage/   la app: List Report, Object Page y flexible column layout`,
+  arquitecturaNota:
+    'La interfaz sale de las anotaciones del backend. En el front solo hay configuración (manifest.json) y una extensión de código: la columna Kg/pieza. Como la app solo depende del contrato OData, pasar a P1 es cambiar el destino del proxy; ese paso está pendiente de probar con P1.',
+  sideEffects:
+    'Al cambiar en borrador el peso o las unidades recibidas, el backend recalcula la desviación. Sin side effects, la pantalla no se entera hasta guardar. Con ellos, el servicio declara qué campos afectan a qué y Fiori Elements vuelve a leer la posición al salir del campo. En la réplica van con @Common.SideEffects; en RAP, en la behavior definition:',
+  sideEffectsCodigo: `side effects
+{
+  field QtyReceived affects $self;
+  field WeightReceived affects $self;
+  action acceptDeviation affects $self, entity _Receipt;
+}`,
+  columna:
+    'La columna Kg/pieza divide los kilos entre las unidades y colorea el resultado según el rango del material. P1 ya valida ese peso medio, pero al guardar: la columna avisa mientras se teclea. La regla sigue en el backend; la pantalla solo la enseña antes.',
+  calidad: [
+    'Tests OPA5 contra el simulador: 4 tests y 9 comprobaciones. La lista carga las entradas, se abre la que tiene desviación y se baja hasta su posición.',
+    'Recorrido completo contra la réplica, el del vídeo: editar en borrador, descartar, aceptar la desviación con motivo, registrar la entrada y bloquear un lote.',
+    'Dependencias de npm fijadas en package-lock.json.',
+  ],
+  capturas: [
+    {
+      src: p4Entrada,
+      alt: 'Entrada 0000000002 en revisión: 160 unidades, 702,500 kg y 4,391 kg por pieza en verde',
+      caption: '01 · Entrada en revisión, con el peso medio por pieza dentro del rango',
+      ancha: true,
+    },
+    {
+      src: p4SideEffect,
+      alt: 'La misma entrada en borrador con 1.000 kg: 6,250 kg por pieza y 33,33 % de desviación, en rojo',
+      caption:
+        '02 · Side effect en borrador: con 1.000 kg, la desviación pasa a 33,33 % sin guardar',
+      ancha: true,
+    },
+    {
+      src: p4Posicion,
+      alt: 'Posición con desviación de -6,33 % en la tercera columna, con los datos de albarán y báscula',
+      caption: '03 · Posición: albarán frente a báscula, con la lista y la entrada a la vista',
+      ancha: true,
+    },
+    {
+      src: p4Lista,
+      alt: 'Lista de entradas de mercancía con proveedor, albarán, fecha, estado, unidades y kilos',
+      caption: '04 · Lista de entradas, con el estado en texto y color',
+    },
+    {
+      src: p4Lote,
+      alt: 'Detalle de un lote en inspección con 9 días hasta la caducidad y acciones Bloquear y Liberar',
+      caption: '05 · Lote: días hasta la caducidad, bloquear y liberar',
+    },
+  ] satisfies Captura[],
+  limites: [
+    'Los cambios de P1 en RAP no están activados en ningún sistema SAP ni se han ejecutado sus tests. Están escritos y revisados con abaplint.',
+    'La réplica en CAP es un doble de pruebas, no P1: tiene borrador, recálculo de la desviación, totales y las cuatro acciones, pero no las validations. Tampoco deshabilita «Registrar entrada» con desviaciones pendientes: rechaza el registro con un mensaje.',
+    'Sin integración en Fiori launchpad: la app se abre desde su propia página.',
+    'El lote se abre a pantalla completa: el flexible column layout llega a tres columnas y el lote es el cuarto nivel.',
+    'Sin traducciones ni control de autorizaciones.',
   ],
 };

@@ -1,0 +1,266 @@
+---
+import { getImage } from 'astro:assets';
+import ProyectoLayout from '../../layouts/ProyectoLayout.astro';
+import CapturasGrid from '../../components/ui/CapturasGrid.astro';
+import { p4 } from '../../data/proyectos';
+
+const poster = await getImage({ src: p4.capturas[3].src, width: 1000, format: 'webp' });
+
+// Datos de demostración del repositorio: albarán, rango de kg por pieza y tolerancia de P1
+const casos = [
+  {
+    texto: 'Panceta: 702,5 kg',
+    material: 'Panceta de cerdo',
+    uds: 160,
+    kg: 702.5,
+    esperado: 750,
+    udsEsperadas: 160,
+    min: 3.5,
+    max: 5.5,
+  },
+  {
+    texto: 'Panceta: 1.000 kg',
+    material: 'Panceta de cerdo',
+    uds: 160,
+    kg: 1000,
+    esperado: 750,
+    udsEsperadas: 160,
+    min: 3.5,
+    max: 5.5,
+  },
+  {
+    texto: 'Pollo: 748,2 kg',
+    material: 'Pollo entero fresco',
+    uds: 500,
+    kg: 748.2,
+    esperado: 750,
+    udsEsperadas: 500,
+    min: 1.1,
+    max: 1.9,
+  },
+  {
+    texto: 'Pollo: 6.500 kg',
+    material: 'Pollo entero fresco',
+    uds: 500,
+    kg: 6500,
+    esperado: 750,
+    udsEsperadas: 500,
+    min: 1.1,
+    max: 1.9,
+  },
+];
+---
+
+<ProyectoLayout
+  clave="p4"
+  title="fiori-goods-receipt · SAP Fiori Elements · Ángel Alférez Castro"
+  description="App SAP Fiori Elements sobre OData V4 para la entrada de mercancía: side effects en borrador, columna propia de kg por pieza y tests OPA5."
+  eyebrow="P4 · SAP Fiori Elements"
+  subtitulo={p4.tagline}
+  repoUrl={p4.repoUrl}
+  meta={[`Publicado ${p4.publicado}`, p4.stackLinea]}
+  kpis={[
+    { valor: 'OData V4', label: 'List Report y Object Page' },
+    { valor: '3', label: 'columnas a la vez (FCL)' },
+    { valor: '1', label: 'extensión de código' },
+    { valor: '4 / 9', label: 'tests OPA5 / comprobaciones' },
+  ]}
+>
+  <section class="pp-section">
+    <h2 class="pp-section-title">Qué resuelve</h2>
+    <p class="pp-text">{p4.queResuelve}</p>
+    <p class="info-callout"><strong style="color:var(--text)">Estado.</strong> {p4.estado}</p>
+  </section>
+
+  <section class="pp-section">
+    <h2 class="pp-section-title">La app en marcha</h2>
+    <figure class="captura">
+      <video
+        class="video-app"
+        src="/video/p4-recorrido.mp4"
+        poster={poster.src}
+        width="1000"
+        height="564"
+        controls
+        muted
+        loop
+        playsinline
+        preload="none"
+        aria-label="Recorrido por la app: lista, entrada, posición, aceptar desviación y registrar"
+      ></video>
+      <figcaption>Recorrido completo contra la réplica en CAP. Sin sonido.</figcaption>
+    </figure>
+  </section>
+
+  <section class="pp-section">
+    <h2 class="pp-section-title">Pruébalo: la columna Kg/pieza</h2>
+    <p class="pp-text">{p4.columna}</p>
+    <div class="fefo-panel" id="kgPanel" data-casos={JSON.stringify(casos)}>
+      <div class="fefo-controls">
+        <div class="preset-group" role="group" aria-label="Casos de ejemplo">
+          {
+            casos.map((c, i) => (
+              <button
+                class="preset-btn"
+                type="button"
+                data-caso={i}
+                aria-pressed={i === 0 ? 'true' : 'false'}
+              >
+                {c.texto}
+              </button>
+            ))
+          }
+        </div>
+      </div>
+      <div class="kg-campos">
+        <div>
+          <label for="kgUds">Unidades recibidas</label>
+          <input
+            id="kgUds"
+            type="number"
+            min="1"
+            step="1"
+            inputmode="numeric"
+            value={casos[0].uds}
+          />
+        </div>
+        <div>
+          <label for="kgPeso">Peso recibido (kg)</label>
+          <input
+            id="kgPeso"
+            type="number"
+            min="0"
+            step="0.1"
+            inputmode="decimal"
+            value={casos[0].kg}
+          />
+        </div>
+      </div>
+      <div class="tabla-scroll">
+        <table class="fefo-table">
+          <thead>
+            <tr
+              ><th>Material</th><th class="num">Kg/pieza</th><th class="num">Desv. %</th><th
+                class="num">Rango kg/pieza</th
+              ><th class="num">Albarán</th></tr
+            >
+          </thead>
+          <tbody>
+            <tr>
+              <td id="kgMaterial"></td><td class="num" id="kgPieza"></td><td class="num" id="kgDesv"
+              ></td><td class="num" id="kgRango"></td><td class="num" id="kgAlbaran"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="status-banner ok" id="kgEstado" role="status" aria-live="polite"></p>
+    </div>
+    <p class="nota">
+      Simulación en el navegador con las reglas y los datos de demostración del repositorio.
+    </p>
+  </section>
+
+  <section class="pp-section">
+    <h2 class="pp-section-title">Arquitectura</h2>
+    <pre class="code-box">{p4.arquitectura}</pre>
+    <p class="pp-text" style="margin-top:12px">{p4.arquitecturaNota}</p>
+  </section>
+
+  <section class="pp-section">
+    <h2 class="pp-section-title">Side effects</h2>
+    <p class="pp-text">{p4.sideEffects}</p>
+    <pre class="code-box">{p4.sideEffectsCodigo}</pre>
+  </section>
+
+  <section class="pp-section">
+    <h2 class="pp-section-title">Capturas</h2>
+    <CapturasGrid capturas={p4.capturas} />
+  </section>
+
+  <section class="pp-section">
+    <h2 class="pp-section-title">Calidad</h2>
+    <ul class="pp-list">{p4.calidad.map((c) => <li>{c}</li>)}</ul>
+  </section>
+
+  <section class="pp-section">
+    <h2 class="pp-section-title">Qué no está implementado</h2>
+    <ul class="pp-list">{p4.limites.map((l) => <li>{l}</li>)}</ul>
+  </section>
+</ProyectoLayout>
+
+<script>
+  type Caso = {
+    material: string;
+    uds: number;
+    kg: number;
+    esperado: number;
+    udsEsperadas: number;
+    min: number;
+    max: number;
+  };
+  const panel = document.getElementById('kgPanel');
+  if (panel) {
+    const TOLERANCIA = 1; // % de peso, la misma que en el servicio
+    const casos: Caso[] = JSON.parse(panel.dataset.casos ?? '[]');
+    const uds = document.getElementById('kgUds') as HTMLInputElement;
+    const peso = document.getElementById('kgPeso') as HTMLInputElement;
+    const botones = panel.querySelectorAll<HTMLButtonElement>('[data-caso]');
+    const celda = (id: string) => document.getElementById(id) as HTMLElement;
+    const num = (n: number, d: number) =>
+      n.toLocaleString('es-ES', {
+        minimumFractionDigits: d,
+        maximumFractionDigits: d,
+        useGrouping: 'always',
+      } as Intl.NumberFormatOptions);
+    let caso = casos[0];
+
+    const pintar = () => {
+      const u = Number(uds.value);
+      const k = Number(peso.value);
+      const estado = celda('kgEstado');
+      celda('kgMaterial').textContent = caso.material;
+      celda('kgAlbaran').textContent = `${caso.udsEsperadas} uds · ${num(caso.esperado, 0)} kg`;
+      celda('kgRango').textContent = `${num(caso.min, 1)} a ${num(caso.max, 1)}`;
+      if (!(u > 0) || !(k > 0)) {
+        celda('kgPieza').textContent = '';
+        celda('kgDesv').textContent = '';
+        estado.className = 'status-banner err';
+        estado.textContent = 'Escribe unidades y kilos mayores que cero.';
+        return;
+      }
+      const pieza = k / u;
+      const desv = Math.round(((k - caso.esperado) / caso.esperado) * 10000) / 100;
+      const fuera = pieza < caso.min || pieza > caso.max;
+      const desviada = Math.abs(desv) > TOLERANCIA || u !== caso.udsEsperadas;
+      celda('kgPieza').textContent = num(pieza, 3);
+      celda('kgPieza').className = `num ${fuera ? 'kg-mal' : 'kg-ok'}`;
+      celda('kgDesv').textContent = num(desv, 2);
+      celda('kgDesv').className = `num ${desviada ? 'kg-mal' : 'kg-ok'}`;
+      estado.className = `status-banner ${fuera || desviada ? 'err' : 'ok'}`;
+      estado.textContent = fuera
+        ? `${num(pieza, 3)} kg por pieza no es creíble para este material: error de conteo o de báscula.`
+        : desviada
+          ? 'Peso por pieza correcto, pero no cuadra con el albarán: hay que aceptar la desviación con un motivo.'
+          : 'Todo cuadra: la posición queda conforme.';
+    };
+
+    const marcar = (n: number) =>
+      botones.forEach((b, i) => b.setAttribute('aria-pressed', String(i === n)));
+    botones.forEach((b, i) =>
+      b.addEventListener('click', () => {
+        caso = casos[i];
+        uds.value = String(caso.uds);
+        peso.value = String(caso.kg);
+        marcar(i);
+        pintar();
+      }),
+    );
+    [uds, peso].forEach((c) =>
+      c.addEventListener('input', () => {
+        marcar(-1);
+        pintar();
+      }),
+    );
+    pintar();
+  }
+</script>

@@ -32,7 +32,7 @@ export const certificaciones: Certificacion[] = [
     anio: '2026',
     proyecto: {
       etiqueta: 'P4 · fiori-goods-receipt',
-      ancla: 'https://github.com/alcaan16/fiori-goods-receipt',
+      ancla: '/proyectos/fiori-goods-receipt/',
     },
   },
   {
