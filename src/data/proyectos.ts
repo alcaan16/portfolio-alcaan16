@@ -121,7 +121,7 @@ export const p1 = {
     },
   ] satisfies Captura[],
   limites: [
-    'Sin app Fiori propia: se usa la preview del service binding.',
+    'La app Fiori Elements (P4, fiori-goods-receipt) se ha construido contra una réplica en CAP de este servicio, porque el trial de SAP BTP no está disponible. Aquí se sigue usando la preview del service binding.',
     'Sin integración con S/4HANA: maestros de material y proveedor son tablas propias simplificadas.',
     'Sin control de autorizaciones (DCL): los manejadores conceden todo explícitamente.',
     'Los estados se muestran como código numérico (1, 2, 3) en lugar de texto.',
