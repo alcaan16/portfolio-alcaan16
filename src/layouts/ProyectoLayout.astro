@@ -16,8 +16,9 @@ interface Props {
 const { clave, title, description, eyebrow, subtitulo, repoUrl, meta, kpis } = Astro.props;
 const ruta = rutas[clave];
 const i = ordenProyectos.indexOf(clave);
-const anterior = rutas[ordenProyectos[(i + 2) % 3]];
-const siguiente = rutas[ordenProyectos[(i + 1) % 3]];
+const total = ordenProyectos.length;
+const anterior = rutas[ordenProyectos[(i + total - 1) % total]];
+const siguiente = rutas[ordenProyectos[(i + 1) % total]];
 const repoCorto = repoUrl.replace('https://', '');
 ---
 

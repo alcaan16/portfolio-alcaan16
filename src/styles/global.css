@@ -680,7 +680,7 @@ li code {
 /* Tarjetas de proyecto */
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 16px;
 }
 
@@ -1198,7 +1198,7 @@ li code {
 }
 
 .project-page {
-  padding: 40px 0 72px;
+  padding-block: 40px 72px;
 }
 
 .pp-header {
@@ -1550,6 +1550,49 @@ li code {
   background: var(--red-bg);
   border: 1px solid var(--red-border);
   color: var(--red-text);
+}
+
+/* Columna Kg/pieza (P4) */
+.kg-campos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.kg-campos label {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+.kg-campos input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-alt);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 1rem;
+}
+
+.kg-ok {
+  color: var(--emerald-text);
+  font-weight: 700;
+}
+
+.kg-mal {
+  color: var(--red-text);
+  font-weight: 700;
+}
+
+.video-app {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #fff;
 }
 
 /* iFlow */

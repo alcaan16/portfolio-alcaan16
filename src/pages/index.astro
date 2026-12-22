@@ -9,7 +9,7 @@ import { rutas } from '../data/rutas';
 
 const title = 'Ángel Alférez Castro · SAP Developer y administrador de sistemas';
 const description =
-  'Desarrollador SAP (ABAP Cloud, CAP, Integration Suite) y Técnico Superior en Administración de Sistemas Informáticos, con ocho años de logística en industria cárnica. Tres proyectos publicados y 5× SAP Certified 2026.';
+  'Desarrollador SAP (ABAP Cloud, CAP, Integration Suite) y Técnico Superior en Administración de Sistemas Informáticos, con ocho años de logística en industria cárnica. Cuatro proyectos publicados y 5× SAP Certified 2026.';
 
 const proyectos = [
   {
@@ -18,6 +18,13 @@ const proyectos = [
     resumen:
       'Recepción de mercancía con lote, doble unidad de medida (Catch Weight) y control de desviaciones.',
     chips: ['32 tests', '0/0 ATC', '10 vistas CDS'],
+  },
+  {
+    ruta: rutas.p4,
+    eyebrow: 'P4 · Fiori Elements',
+    resumen:
+      'La pantalla de P1: desviaciones con color, aceptación con motivo y kilos por pieza que avisan antes de guardar.',
+    chips: ['OData V4', 'Side effects', 'OPA5'],
   },
   {
     ruta: rutas.p2,
@@ -93,7 +100,7 @@ const hitosRecientes = [...hitos].reverse();
           <p class="hero-lead">
             Técnico Superior en Administración de Sistemas Informáticos, con ocho años llevando
             recepción, lotes y doble unidad de medida en una planta cárnica. Cinco certificaciones
-            SAP en 2026 y tres proyectos que recorren ese mismo proceso en código.
+            SAP en 2026 y cuatro proyectos que recorren ese mismo proceso en código.
           </p>
 
           <div class="hero-actions">
@@ -133,8 +140,8 @@ const hitosRecientes = [...hitos].reverse();
           <span class="cred-sub">Catch Weight y FEFO</span>
         </div>
         <div class="cred-cell">
-          <span class="cred-val">3 proyectos</span>
-          <span class="cred-label">Hilo P1 → P2 → P3</span>
+          <span class="cred-val">4 proyectos</span>
+          <span class="cred-label">Un mismo proceso</span>
           <span class="cred-sub">Código en GitHub</span>
         </div>
         <div class="cred-cell">
@@ -152,18 +159,18 @@ const hitosRecientes = [...hitos].reverse();
         <span class="eyebrow">Proyectos conectados</span>
         <h2 class="section-title">Del muelle de descarga a la alerta de caducidad</h2>
         <p class="section-sub">
-          Tres repositorios sobre el mismo proceso. Cada uno tiene su página con la arquitectura,
+          Cuatro repositorios sobre el mismo proceso. Cada uno tiene su página con la arquitectura,
           las pruebas y las capturas.
         </p>
       </div>
 
       <div class="flow-strip">
         <svg
-          viewBox="0 0 920 76"
+          viewBox="0 0 920 158"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
           role="img"
-          aria-label="Flujo de P1 a P2 y de P2 a P3"
+          aria-label="Flujo de P1 a P2 y de P2 a P3, con P4 como interfaz de P1"
         >
           <line x1="274" y1="38" x2="326" y2="38" stroke="#a78bfa" stroke-width="1.8" class="flujo"
           ></line>
@@ -171,6 +178,35 @@ const hitosRecientes = [...hitos].reverse();
           <line x1="594" y1="38" x2="646" y2="38" stroke="#a78bfa" stroke-width="1.8" class="flujo"
           ></line>
           <polygon points="645,33 655,38 645,43" fill="#a78bfa"></polygon>
+          <line x1="139" y1="68" x2="139" y2="82" stroke="#a78bfa" stroke-width="1.8" class="flujo"
+          ></line>
+          <polygon points="134,81 139,91 144,81" fill="#a78bfa"></polygon>
+          <a href={rutas.p4.href}>
+            <rect
+              x="6"
+              y="92"
+              width="266"
+              height="56"
+              rx="10"
+              fill="#17171f"
+              stroke="rgba(255,255,255,0.12)"
+              stroke-width="1.2"></rect>
+            <text
+              x="22"
+              y="116"
+              font-family="JetBrains Mono, monospace"
+              font-size="11.5"
+              font-weight="700"
+              fill="#a78bfa">P4 · Interfaz (Fiori)</text
+            >
+            <text
+              x="22"
+              y="134"
+              font-family="JetBrains Mono, monospace"
+              font-size="11"
+              fill="#a1a1aa">fiori-goods-receipt</text
+            >
+          </a>
           <a href={rutas.p1.href}>
             <rect
               x="6"
@@ -468,6 +504,7 @@ const hitosRecientes = [...hitos].reverse();
       '#p1': '/proyectos/zgr-goods-receipt/',
       '#p2': '/proyectos/cap-lot-traceability/',
       '#p3': '/proyectos/cpi-expiry-alerts/',
+      '#p4': '/proyectos/fiori-goods-receipt/',
       '#otros-proyectos': '/#otros',
     };
     var d = destinos[location.hash];

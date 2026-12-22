@@ -5,6 +5,8 @@ export const stackSap = [
   'CDS view entities',
   'OData V4',
   'SAP Fiori Elements',
+  'SAPUI5',
+  'OPA5',
   'ABAP Unit',
   'ATC',
   'Clean Core',
